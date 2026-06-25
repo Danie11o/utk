@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Płyta główna – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <!-- ── PRZYCISK RZUTNIKA (poza nav — zawsze widoczny) ──── -->
+  
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Płyta główna</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Płyta główna <span class="text-muted" style="font-weight:400">(Motherboard)</span></h1>
+        <p class="hero-desc">Główna magistrala łącząca wszystkie podzespoły komputera w jeden system.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="motherboard.png" alt="Płyta główna ATX"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>🔌</span><span>Wstaw zdjęcie jako images/motherboard.jpg</span></div>'" />
+        <p class="img-caption">Płyta główna ATX — widoczne gniazdo CPU, sloty RAM, sloty PCIe i złącza zasilania</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p>Płyta główna (<em>motherboard</em>) to duża płyta drukowana stanowiąca <strong>szkielet całego komputera</strong>. Łączy fizycznie i elektrycznie wszystkie podzespoły — CPU, RAM, GPU, dyski, zasilacz i urządzenia zewnętrzne.</p>
+            <p class="mt-sm">Sercem płyty jest <strong>chipset</strong> — układ scalony zarządzający komunikacją między komponentami. Rozmiar płyty określa standard (<strong>ATX</strong>, Micro-ATX, Mini-ITX).</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Zapewnia gniazdo (socket) dla procesora i sloty dla RAM</li>
+              <li>Dostarcza sloty PCIe dla karty graficznej i innych kart rozszerzeń</li>
+              <li>Łączy dyski przez złącza SATA i sloty M.2</li>
+              <li>Zawiera porty I/O na tylnym panelu (USB, audio, sieć)</li>
+              <li>Przechowuje BIOS/UEFI — oprogramowanie startowe komputera</li>
+              <li>Dystrybuuje zasilanie z PSU do wszystkich komponentów</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">Rozmiar (form factor)</p>
+                <p class="param-value">ATX / mATX / ITX</p>
+                <p class="param-desc">Musi pasować do obudowy komputera</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Socket</p>
+                <p class="param-value">AM5 / LGA1700</p>
+                <p class="param-desc">Gniazdo CPU — musi pasować do procesora</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Chipset</p>
+                <p class="param-value">B650 / Z790</p>
+                <p class="param-desc">Określa możliwości płyty (OC, liczba slotów M.2)</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Sloty RAM</p>
+                <p class="param-value">2 lub 4 × DIMM</p>
+                <p class="param-desc">Liczba i typ obsługiwanej pamięci (DDR4/DDR5)</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Sloty PCIe</p>
+                <p class="param-value">x16 / x4 / x1</p>
+                <p class="param-desc">Gniazda dla kart rozszerzeń i dysków NVMe</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Złącza M.2</p>
+                <p class="param-value">1–5 slotów</p>
+                <p class="param-desc">Sloty dla szybkich dysków SSD NVMe</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Niezgodny socket</strong> — próba montażu CPU niepassującego do gniazda (np. Intel w płycie AMD)</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Uszkodzone kondensatory</strong> — widoczne wybrzuszenia lub zacieki na płycie — objaw awarii zasilania</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Brak POST</strong> — komputer nie startuje, brak sygnału. Często: źle osadzone RAM lub CPU</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Przepięcie</strong> — nieodpowiedni zasilacz lub zwarcie może trwale uszkodzić płytę</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">🔬</span>
+              <p class="fact-text">Płyta główna ATX ma <strong>12 × 9,6 cala</strong> (ok. 30 × 24 cm) i składa się z wielu warstw PCB (płytki drukowanej). Ścieżki miedziane wewnątrz bywają cieńsze niż ludzki włos, a ich łączna długość w zaawansowanej płycie może przekraczać <strong>kilkadziesiąt metrów</strong>.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="ram.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Pamięć RAM</span></span>
+        </a>
+        <a href="psu.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">Zasilacz (PSU)</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

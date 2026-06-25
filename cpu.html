@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procesor (CPU) – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- ── NAWIGACJA ─────────────────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Główna nawigacja">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MENU DRAWER ───────────────────────────────────────── -->
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  <aside class="menu-drawer" id="menu-drawer" role="dialog" aria-label="Menu nawigacyjne">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <!-- ── TREŚĆ ─────────────────────────────────────────────── -->
+  <main class="page-wrapper">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb" aria-label="Ścieżka nawigacji">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="breadcrumb-current">Procesor (CPU)</span>
+    </div>
+
+    <div class="container">
+
+      <!-- HERO -->
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Procesor <span class="text-muted" style="font-weight:400">(CPU)</span></h1>
+        <p class="hero-desc">
+          Centralny układ przetwarzający dane — „mózg" każdego komputera.
+        </p>
+      </header>
+
+      <!-- ZDJĘCIE -->
+      <div class="component-image-wrap">
+        <!--
+          Podmień src na własne zdjęcie procesora.
+          Zalecane: zdjęcie CPU od góry (widoczna matryca i pinsy),
+          rozdzielczość min. 1000×500 px, format JPG.
+        -->
+        <img
+          src="cpu.png"
+          alt="Procesor CPU — widok od góry"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>🔲</span><span>Wstaw zdjęcie jako images/cpu.jpg</span></div>'"
+        />
+        <p class="img-caption">Procesor (CPU) — widok od strony pinów / matrycy</p>
+      </div>
+
+      <!-- 5 SEKCJI TREŚCI -->
+      <div class="content-sections">
+
+        <!-- 1. Co to jest? -->
+        <article class="content-section">
+          <div class="section-header">
+            <span class="section-num">1</span>
+            <h2>Co to jest?</h2>
+          </div>
+          <div class="section-body">
+            <p>
+              Procesor (<strong>CPU</strong> — <em>Central Processing Unit</em>) to główny układ scalony komputera
+              odpowiedzialny za wykonywanie instrukcji programów. Fizycznie to mały chip montowany
+              w gnieździe <strong>socket</strong> na płycie głównej.
+            </p>
+            <p class="mt-sm">
+              Zbudowany jest z miliardów tranzystorów. Współczesne procesory mają wiele
+              <strong>rdzeni</strong> — każdy rdzeń może niezależnie wykonywać obliczenia.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Do czego służy? -->
+        <article class="content-section">
+          <div class="section-header">
+            <span class="section-num">2</span>
+            <h2>Do czego służy?</h2>
+          </div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Wykonuje obliczenia arytmetyczne i logiczne (dodawanie, porównywanie, decyzje)</li>
+              <li>Uruchamia system operacyjny i wszystkie programy</li>
+              <li>Zarządza przesyłaniem danych między podzespołami</li>
+              <li>Obsługuje wejście i wyjście (klawiatura, sieć, ekran)</li>
+              <li>Koordynuje pracę pozostałych komponentów przez płytę główną</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Najważniejsze parametry -->
+        <article class="content-section">
+          <div class="section-header">
+            <span class="section-num">3</span>
+            <h2>Najważniejsze parametry</h2>
+          </div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">Taktowanie</p>
+                <p class="param-value">GHz</p>
+                <p class="param-desc">Liczba cykli na sekundę. Więcej = szybciej, np. 3,6 GHz</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Liczba rdzeni</p>
+                <p class="param-value">Cores</p>
+                <p class="param-desc">Każdy rdzeń to osobna jednostka obliczeniowa</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Wątki</p>
+                <p class="param-value">Threads</p>
+                <p class="param-desc">Wirtualne rdzenie (Hyper-Threading / SMT)</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Pamięć podręczna</p>
+                <p class="param-value">Cache L1/L2/L3</p>
+                <p class="param-desc">Szybka pamięć wewnątrz CPU, przyspiesza dostęp do danych</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">TDP</p>
+                <p class="param-value">Watty (W)</p>
+                <p class="param-desc">Pobór mocy / wymagane chłodzenie</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Socket</p>
+                <p class="param-value">AM5 / LGA1700</p>
+                <p class="param-desc">Typ gniazda — musi pasować do płyty głównej</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Typowe problemy -->
+        <article class="content-section">
+          <div class="section-header">
+            <span class="section-num">4</span>
+            <h2>Typowe problemy</h2>
+          </div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item">
+                <span class="problem-dot"></span>
+                <span><strong>Przegrzewanie się</strong> — za słabe chłodzenie, wysychająca pasta termoprzewodząca lub zablokowany wentylator</span>
+              </div>
+              <div class="problem-item">
+                <span class="problem-dot"></span>
+                <span><strong>Throttling</strong> — CPU automatycznie zwalnia, gdy jest za gorący, by uniknąć uszkodzenia</span>
+              </div>
+              <div class="problem-item">
+                <span class="problem-dot"></span>
+                <span><strong>Niezgodność socketu</strong> — próba zamontowania CPU w niepasującej płycie głównej (np. Intel w AMD)</span>
+              </div>
+              <div class="problem-item">
+                <span class="problem-dot"></span>
+                <span><strong>Uszkodzone piny</strong> — przy nieostrożnym montażu (dotyczy platform Intel LGA)</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Ciekawostka -->
+        <article class="content-section">
+          <div class="section-header">
+            <span class="section-num">5</span>
+            <h2>Ciekawostka</h2>
+          </div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">⚡</span>
+              <p class="fact-text">
+                Pierwszy komercyjny procesor — <strong>Intel 4004</strong> z 1971 roku — miał
+                zaledwie <strong>2300 tranzystorów</strong> i taktowanie 740 kHz.
+                Współczesny AMD Ryzen 9 ma ich ponad <strong>13 miliardów</strong>
+                i działa z częstotliwością do 5,7 GHz. To wzrost o ponad 5 milionów razy w 50 lat.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /content-sections -->
+
+      <!-- NAWIGACJA MIĘDZY PODSTRONAMI -->
+      <nav class="page-nav" aria-label="Poprzednia i następna podstrona">
+        <a href="index.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span>
+            <span class="nav-btn-label">Wróć do</span>
+            <span class="nav-btn-title">Strony głównej</span>
+          </span>
+        </a>
+        <a href="gpu.html" class="page-nav-btn next">
+          <span>
+            <span class="nav-btn-label">Następny</span>
+            <span class="nav-btn-title">Karta graficzna (GPU)</span>
+          </span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+
+    </div><!-- /container -->
+
+    <footer class="footer container">
+      <p>Daniel Prajsnar 2026</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

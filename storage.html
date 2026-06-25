@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyski (HDD/SSD) – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <!-- ── PRZYCISK RZUTNIKA (poza nav — zawsze widoczny) ──── -->
+  
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Dyski (HDD / SSD)</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Dyski <span class="text-muted" style="font-weight:400">(HDD / SSD)</span></h1>
+        <p class="hero-desc">Trwała pamięć masowa — przechowuje system, pliki i dane nawet po wyłączeniu komputera.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="storage.png" alt="Dysk HDD i SSD"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>💾</span><span>Wstaw zdjęcie jako images/storage.jpg</span></div>'" />
+        <p class="img-caption">Porównanie: dysk HDD 3,5&quot; (mechaniczny) i dysk SSD M.2 NVMe</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p>Dysk to urządzenie do <strong>trwałego przechowywania danych</strong>. W odróżnieniu od RAM, dane na dysku pozostają po wyłączeniu zasilania.</p>
+            <p class="mt-sm">Istnieją dwa główne typy: <strong>HDD</strong> (<em>Hard Disk Drive</em>) — mechaniczny, z obracającymi się talerzami magnetycznymi, oraz <strong>SSD</strong> (<em>Solid State Drive</em>) — bez ruchomych części, oparty na pamięci flash.</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Przechowuje system operacyjny Windows/Linux i zainstalowane programy</li>
+              <li>Magazynuje pliki użytkownika: dokumenty, zdjęcia, filmy, muzykę</li>
+              <li>Przechowuje gry i aplikacje wymagające dużo miejsca</li>
+              <li>Służy jako kopia zapasowa innych nośników</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">Pojemność</p>
+                <p class="param-value">GB / TB</p>
+                <p class="param-desc">Ilość danych do przechowania — HDD do 20 TB, SSD do 8 TB</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Typ</p>
+                <p class="param-value">HDD / SATA SSD / NVMe</p>
+                <p class="param-desc">NVMe jest najszybszy, HDD najtańszy na GB</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Prędkość odczytu</p>
+                <p class="param-value">MB/s</p>
+                <p class="param-desc">HDD ~150 MB/s, SATA SSD ~550 MB/s, NVMe do 7000 MB/s</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Interfejs</p>
+                <p class="param-value">SATA / M.2 / PCIe</p>
+                <p class="param-desc">Sposób podłączenia do płyty głównej</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Rozmiar</p>
+                <p class="param-value">2,5&quot; / 3,5&quot; / M.2</p>
+                <p class="param-desc">Format fizyczny dysku — M.2 to karta wielkości palca</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">TBW (SSD)</p>
+                <p class="param-value">Terabajty</p>
+                <p class="param-desc">Całkowita ilość danych, jaką można zapisać przed zużyciem</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Dysk nie jest wykrywany</strong> — poluzowany kabel SATA, brak zasilania lub uszkodzony slot M.2</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Dziwne dźwięki HDD</strong> — klikanie lub szuranie to poważny sygnał ostrzegawczy — natychmiast zrób kopię zapasową</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Wolne uruchamianie systemu</strong> — zbyt zapełniony dysk SSD lub system zainstalowany na HDD</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>SMART errors</strong> — narzędzia diagnostyczne wykryły błędy w sektorach — dysk może wkrótce paść</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">🧲</span>
+              <p class="fact-text">Talerze w dysku HDD obracają się z prędkością <strong>5400–7200 obrotów na minutę</strong>, a głowica czytająca unosi się nad powierzchnią zaledwie kilka <strong>nanometrów</strong> — to mniej niż cząsteczka dymu. Dlatego nawet lekkie wstrząśnięcie pracującego HDD może trwale uszkodzić dane.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="psu.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Zasilacz (PSU)</span></span>
+        </a>
+        <a href="cooling.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">Chłodzenie</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

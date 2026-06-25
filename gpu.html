@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karta graficzna (GPU) – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Karta graficzna (GPU)</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Karta graficzna <span class="text-muted" style="font-weight:400">(GPU)</span></h1>
+        <p class="hero-desc">Układ odpowiedzialny za przetwarzanie i wyświetlanie obrazu.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="gpu.png" alt="Karta graficzna GPU"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>🖥️</span><span>Wstaw zdjęcie jako images/gpu.jpg</span></div>'" />
+        <p class="img-caption">Karta graficzna (GPU) — widok z boku, widoczne wentylatory i gniazda wyjściowe</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p>Karta graficzna (<strong>GPU</strong> — <em>Graphics Processing Unit</em>) to karta rozszerzeń montowana w slocie <strong>PCIe</strong> na płycie głównej. Posiada własny procesor graficzny oraz dedykowaną pamięć <strong>VRAM</strong>.</p>
+            <p class="mt-sm">Niektóre procesory mają wbudowaną grafikę (<strong>iGPU</strong>) — nie wymaga ona osobnej karty, ale jest znacznie słabsza od dedykowanej.</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Renderowanie obrazu 2D i 3D wyświetlanego na monitorze</li>
+              <li>Obsługa gier, grafiki i animacji (tysiące równoległych obliczeń naraz)</li>
+              <li>Akceleracja wideo — kodowanie i dekodowanie filmów</li>
+              <li>Obliczenia AI i uczenie maszynowe (CUDA, OpenCL)</li>
+              <li>Renderowanie scen 3D w programach projektowych</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">VRAM</p>
+                <p class="param-value">GB</p>
+                <p class="param-desc">Dedykowana pamięć karty — im więcej, tym wyższe tekstury</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Shader cores</p>
+                <p class="param-value">CUDA / SP</p>
+                <p class="param-desc">Liczba rdzeni cieniujących — miernik wydajności równoległej</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Taktowanie GPU</p>
+                <p class="param-value">MHz / GHz</p>
+                <p class="param-desc">Zegar rdzenia graficznego (Boost Clock)</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Interfejs pamięci</p>
+                <p class="param-value">bit</p>
+                <p class="param-desc">Szerokość szyny pamięci — 128 / 192 / 256 / 384 bit</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">TDP</p>
+                <p class="param-value">Watty (W)</p>
+                <p class="param-desc">Pobór mocy — zasilacz musi mieć wystarczający zapas</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Złącza wyjściowe</p>
+                <p class="param-value">HDMI / DP</p>
+                <p class="param-desc">Liczba i typ wyjść obrazu (HDMI, DisplayPort)</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Artefakty graficzne</strong> — kolorowe piksele, paski na ekranie — objaw uszkodzonej karty lub przegrzania</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Brak sygnału</strong> — kabel podłączony do wyjścia płyty głównej zamiast karty graficznej</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Niedomknięty slot PCIe</strong> — karta nie jest dopchnięta do końca, kontakt jest przerywany</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Za mało mocy</strong> — zasilacz o za niskiej mocy nie jest w stanie zasilić wydajnej karty</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">🎮</span>
+              <p class="fact-text">GPU ma znacznie więcej rdzeni niż CPU — np. NVIDIA RTX 4090 ma ich <strong>16 384</strong>, podczas gdy procesor Intel i9 ma ich zaledwie 24. To dlatego GPU jest mistrzem w obliczeniach równoległych, a CPU w obliczeniach sekwencyjnych.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="cpu.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Procesor (CPU)</span></span>
+        </a>
+        <a href="ram.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">Pamięć RAM</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

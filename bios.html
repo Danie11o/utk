@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOS / UEFI – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+ 
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">BIOS / UEFI</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Oprogramowanie sprzętowe</p>
+        <h1>BIOS <span class="text-muted" style="font-weight:400">/ UEFI</span></h1>
+        <p class="hero-desc">Pierwsze oprogramowanie uruchamiane po włączeniu komputera — inicjalizuje sprzęt i startuje system operacyjny.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="bios.png" alt="Interfejs UEFI BIOS"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>⚙️</span><span>Wstaw zdjęcie jako images/bios.jpg</span></div>'" />
+        <p class="img-caption">Interfejs UEFI — nowoczesna wersja BIOS z obsługą myszy i grafiką</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p><strong>BIOS</strong> (<em>Basic Input/Output System</em>) to oprogramowanie zapisane na małym chipie na płycie głównej. Uruchamia się jako pierwsze — jeszcze przed systemem operacyjnym.</p>
+            <p class="mt-sm">Nowszy standard to <strong>UEFI</strong> (<em>Unified Extensible Firmware Interface</em>) — zastąpił klasyczny BIOS. Ma graficzny interfejs z obsługą myszy, obsługuje dyski powyżej 2 TB i bezpieczny rozruch (<strong>Secure Boot</strong>). W potocznej mowie oba określenia używa się zamiennie.</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Sprawdza poprawność sprzętu przy starcie — procedura <strong>POST</strong> (<em>Power-On Self Test</em>)</li>
+              <li>Inicjalizuje CPU, RAM, dyski i inne urządzenia</li>
+              <li>Określa kolejność bootowania (dysk, USB, sieć)</li>
+              <li>Pozwala ustawić prędkość wentylatorów i monitorować temperatury</li>
+              <li>Umożliwia podkręcanie (overclocking) CPU i RAM</li>
+              <li>Włącza lub wyłącza wbudowane funkcje płyty (sieć, audio, USB)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">Wejście do BIOS</p>
+                <p class="param-value">Del / F2 / F12</p>
+                <p class="param-desc">Klawisz wciskany przy starcie — zależy od producenta płyty</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Boot order</p>
+                <p class="param-value">Kolejność bootowania</p>
+                <p class="param-desc">Z którego nośnika system ładuje się jako pierwszy</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">XMP / EXPO</p>
+                <p class="param-value">Profil RAM</p>
+                <p class="param-desc">Aktywuje pełną prędkość RAM — domyślnie wyłączone</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Secure Boot</p>
+                <p class="param-value">Wł. / Wył.</p>
+                <p class="param-desc">Weryfikuje podpis cyfrowy systemu — wymagane dla Windows 11</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">TPM</p>
+                <p class="param-value">v2.0</p>
+                <p class="param-desc">Układ bezpieczeństwa — wymagany przez Windows 11</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Wersja firmware</p>
+                <p class="param-value">Aktualizacja BIOS</p>
+                <p class="param-desc">Aktualizacja może dodać obsługę nowych procesorów</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>RAM działa na 2133 MHz zamiast 3200 MHz</strong> — nie włączono profilu XMP/EXPO w BIOS</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Komputer nie bootuje z USB</strong> — USB nie jest pierwsze w kolejności bootowania lub Secure Boot blokuje nośnik</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Reset ustawień BIOS</strong> — rozładowana bateria CR2032 na płycie głównej powoduje utratę ustawień</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Nieudana aktualizacja BIOS</strong> — przerwanie aktualizacji może "ubrickować" płytę — zawsze aktualizuj z zasilaczem podpiętym</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">🔋</span>
+              <p class="fact-text">Na każdej płycie głównej znajduje się mała bateria <strong>CR2032</strong> (taka jak w zegarku). Zasila ona pamięć CMOS, w której przechowywane są ustawienia BIOS i zegar czasu rzeczywistego. Bateria wystarcza na <strong>5–10 lat</strong>. Po jej wyjęciu BIOS resetuje się do ustawień fabrycznych, a komputer „zapomina" datę i godzinę.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="cooling.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Chłodzenie</span></span>
+        </a>
+        <a href="ports.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">Porty i złącza</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

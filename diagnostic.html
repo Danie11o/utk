@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostyka – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <!-- ── PRZYCISK RZUTNIKA (poza nav — zawsze widoczny) ──── -->
+  
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Diagnostyka</span>
+    </div>
+    <div class="container">
+
+      <header class="page-hero">
+        <p class="hero-label">Narzędzie</p>
+        <h1>Diagnostyka</h1>
+        <p class="hero-desc">Kliknij w problem, aby rozwinąć możliwe przyczyny i kroki diagnostyczne.</p>
+      </header>
+
+      <!-- LEGENDA OZNACZEŃ -->
+      <div class="diag-legend">
+        <div class="diag-legend-item">
+          <span class="diag-severity severity-high"></span>
+          <span>Krytyczny — komputer nie działa</span>
+        </div>
+        <div class="diag-legend-item">
+          <span class="diag-severity severity-medium"></span>
+          <span>Poważny — ograniczone działanie</span>
+        </div>
+        <div class="diag-legend-item">
+          <span class="diag-severity severity-low"></span>
+          <span>Umiarkowany — spadek wydajności</span>
+        </div>
+      </div>
+
+      <!-- ── LISTA PROBLEMÓW ─────────────────────────────────── -->
+      <div class="diag-list">
+
+        <!-- 1. Komputer się nie uruchamia -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-high"></span>
+              <span class="diag-title">Komputer się nie uruchamia</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Zasilacz uszkodzony lub o za małej mocy</li>
+                <li>Kabel zasilający 24-pin lub 8-pin EPS nie podłączony do płyty</li>
+                <li>RAM nie osadzony do końca lub w złym slocie</li>
+                <li>Zwarcie płyty z obudową (brak dystansowników)</li>
+                <li>Uszkodzony przycisk Power lub kabel POWER SW</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Sprawdź czy zasilacz jest podłączony do prądu i przełącznik z tyłu jest w pozycji ON (|)</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Sprawdź czy 24-pinowy i 8-pinowy kabel zasilania są dopchnięte do płyty głównej</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>Wyjmij RAM, wyczyść styki gumką i włóż z powrotem — mocno, aż kliknią zatrzaski</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Przetestuj zasilacz metodą spinki (zworka pin 16 i GND) — czy wentylator PSU się kręci?</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Jeśli nic nie pomaga — przetestuj z minimalną konfiguracją (tylko CPU + 1 moduł RAM + PSU)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Brak obrazu na monitorze -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-high"></span>
+              <span class="diag-title">Brak obrazu na monitorze</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Kabel wideo podłączony do płyty głównej zamiast karty graficznej</li>
+                <li>Monitor wyłączony lub na złym wejściu (HDMI 1 zamiast 2)</li>
+                <li>Karta graficzna nie osadzona w slocie PCIe do końca</li>
+                <li>Uszkodzony kabel HDMI/DisplayPort</li>
+                <li>Brak zasilania karty (brak podłączonego 6+2 pin PCIe)</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Sprawdź czy kabel wideo jest wpięty w kartę graficzną (dolna część obudowy), nie w płytę główną</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Zmień wejście na monitorze (INPUT SELECT) — sprawdź każde dostępne wejście</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>Spróbuj innym kablem lub innym portem (np. DisplayPort zamiast HDMI)</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Wyjmij kartę graficzną, wyczyść slot PCIe sprężonym powietrzem i włóż z powrotem</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Podłącz kabel do wyjścia na płycie głównej (iGPU) — jeśli jest obraz, problem leży w karcie dedykowanej</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Wysokie temperatury -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-medium"></span>
+              <span class="diag-title">Wysokie temperatury CPU lub GPU</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Wyschnięta lub brak pasty termoprzewodzącej między CPU a radiatorem</li>
+                <li>Radiator zatkany kurzem — szczególnie po 2–3 latach eksploatacji</li>
+                <li>Wentylator chłodzenia CPU nie kręci się lub kręci się za wolno</li>
+                <li>Słaby przepływ powietrza w obudowie (zbyt mało wentylatorów lub zły układ)</li>
+                <li>Zbyt słabe chłodzenie dla TDP procesora (boxowe przy podkręconym CPU)</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Sprawdź temperatury w HWMonitor lub HWiNFO — norma dla CPU w spoczynku: 30–50°C, pod obciążeniem &lt;90°C</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Sprawdź czy wentylator radiatora CPU obraca się — w BIOS powinny być widoczne obroty</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>Oczyść radiator sprężonym powietrzem — szczególnie przestrzeń między lamelkami</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Zdejmij radiator, wyczyść starą pastę izopropanolem i nałóż świeżą warstwość pasty termicznej</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Jeśli problem wraca — rozważ wymianę chłodzenia na lepsze (wyższy TDP rating)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Wolny komputer -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-low"></span>
+              <span class="diag-title">Komputer działa wolno</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Za mało RAM — system używa pliku stronicowania (swap) na wolnym dysku</li>
+                <li>System zainstalowany na starym dysku HDD zamiast SSD</li>
+                <li>Dysk SSD wypełniony powyżej 90% pojemności (spada prędkość zapisu)</li>
+                <li>Throttling CPU przez przegrzanie</li>
+                <li>RAM działa w trybie Single Channel zamiast Dual Channel</li>
+                <li>Profil XMP/EXPO nie włączony — RAM pracuje na 2133 MHz zamiast deklarowanych</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Sprawdź użycie RAM w Menedżerze Zadań (Ctrl+Shift+Esc) — jeśli ciągle &gt;80%, to za mało pamięci</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Sprawdź czy dysk systemowy to SSD czy HDD — w "Informacje o systemie" lub CrystalDiskInfo</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>W BIOS włącz profil XMP (Intel) lub EXPO (AMD) dla RAM</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Sprawdź temperatury CPU — throttling objawia się wahaniami częstotliwości taktowania</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Sprawdź czy moduły RAM są w slotach A2+B2 (dual channel) — nie A1+A2</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Brak wykrycia dysku -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-medium"></span>
+              <span class="diag-title">Dysk nie jest wykrywany</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Poluzowany lub uszkodzony kabel SATA (danych lub zasilania)</li>
+                <li>Dysk M.2 nie przykręcony śrubką (odchodzi od slotu)</li>
+                <li>Slot M.2 nie obsługuje NVMe (niektóre sloty to tylko SATA M.2)</li>
+                <li>Dysk uszkodzony mechanicznie (HDD po upadku)</li>
+                <li>Sterownik kontrolera SATA wyłączony w BIOS</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Sprawdź w BIOS czy dysk jest widoczny w sekcji Storage / Boot — jeśli nie ma go tutaj, problem jest sprzętowy</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Sprawdź kabel SATA — wyjmij i włóż ponownie po obu stronach (dysk + płyta). Spróbuj inny port SATA</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>Dla M.2: upewnij się że dysk jest przykręcony małą śrubką do płyty i siedzi w slocie pod kątem</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Podłącz dysk do innego komputera — czy tam jest wykrywany? Pozwala odróżnić problem dysku od płyty</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Jeśli HDD wydaje dziwne dźwięki (klikanie) — NIE uruchamiaj ponownie. Ratuj dane przez oprogramowanie odzyskiwania</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Niebieski ekran BSOD -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-high"></span>
+              <span class="diag-title">Niebieski ekran śmierci (BSOD)</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Uszkodzony lub niezgodny moduł RAM</li>
+                <li>Przegrzanie CPU lub GPU prowadzące do niestabilności</li>
+                <li>Uszkodzone sektory na dysku systemowym</li>
+                <li>Błędny lub nieaktualny sterownik (szczególnie GPU)</li>
+                <li>Zbyt agresywne podkręcenie (OC) procesora lub pamięci</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Zanotuj kod błędu BSOD (np. MEMORY_MANAGEMENT, WHEA_UNCORRECTABLE_ERROR) — pomoże zawęzić przyczynę</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Uruchom Windows Memory Diagnostic (mdsched.exe) — test RAM przez noc</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>Sprawdź temperatury pod obciążeniem — uruchom Prime95 lub Cinebench i obserwuj w HWMonitor</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Uruchom sfc /scannow w CMD jako administrator — sprawdza integralność plików systemu</span></div>
+              <div class="tree-step"><span class="step-num">5</span><span>Jeśli BSOD zaczął się po aktualizacji sterownika GPU — cofnij sterownik w Menedżerze Urządzeń</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Głośna praca -->
+        <div class="diag-item">
+          <div class="diag-header">
+            <div class="diag-header-left">
+              <span class="diag-severity severity-low"></span>
+              <span class="diag-title">Komputer pracuje bardzo głośno</span>
+            </div>
+            <span class="diag-toggle">+</span>
+          </div>
+          <div class="diag-body">
+            <div class="diag-causes">
+              <h4>Możliwe przyczyny</h4>
+              <ul class="styled-list">
+                <li>Kurz na wentylatorach zmusza je do pracy na wysokich obrotach</li>
+                <li>Wentylator CPU zawsze na 100% — brak profilu PWM lub błędna pasta termiczna</li>
+                <li>HDD wydający głośny szum lub klikanie (niebezpieczny objaw)</li>
+                <li>Wentylatory obudowy działające bez krzywej PWM (ciągle max)</li>
+              </ul>
+            </div>
+            <div class="diag-tree mt-sm">
+              <p class="diag-tree-label">Kroki diagnostyczne</p>
+              <div class="tree-step"><span class="step-num">1</span><span>Określ źródło hałasu — odkręć bok obudowy i posłuchaj czy hałas pochodzi od CPU, GPU czy PSU</span></div>
+              <div class="tree-step"><span class="step-num">2</span><span>Wyczyść wszystkie wentylatory i radiatory sprężonym powietrzem</span></div>
+              <div class="tree-step"><span class="step-num">3</span><span>W BIOS ustaw krzywą PWM dla wentylatorów — obroty powinny rosnąć dopiero od ~60°C</span></div>
+              <div class="tree-step"><span class="step-num">4</span><span>Jeśli hałasuje HDD — sprawdź jego stan przez CrystalDiskInfo. Klikanie = natychmiastowy backup</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /diag-list -->
+
+      <nav class="page-nav">
+        <a href="ports.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Porty i złącza</span></span>
+        </a>
+        <a href="index.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Powrót do</span><span class="nav-btn-title">Strony głównej</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+
+  <style>
+    .diag-legend {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+      padding: .9rem var(--space-sm);
+      background: var(--clr-bg-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+    }
+
+    .diag-legend-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .82rem;
+      color: var(--clr-text-muted);
+    }
+  </style>
+</body>
+</html>

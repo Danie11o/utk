@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pamięć RAM – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  <!-- ── PRZYCISK RZUTNIKA (poza nav — zawsze widoczny) ──── -->
+  
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Pamięć RAM</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Pamięć <span class="text-muted" style="font-weight:400">(RAM)</span></h1>
+        <p class="hero-desc">Robocza pamięć komputera — tymczasowy obszar na aktualnie używane dane.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="ram.png" alt="Moduły pamięci RAM"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>📦</span><span>Wstaw zdjęcie jako images/ram.jpg</span></div>'" />
+        <p class="img-caption">Moduły pamięci RAM (DDR) — widoczne złote styki i kości pamięci</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p><strong>RAM</strong> (<em>Random Access Memory</em>) to pamięć o dostępie swobodnym. Jest znacznie szybsza niż dysk, ale <strong>ulotna</strong> — po wyłączeniu zasilania wszystkie dane znikają.</p>
+            <p class="mt-sm">Montowana jest w podłużnych slotach <strong>DIMM</strong> na płycie głównej. Laptop używa mniejszych modułów <strong>SO-DIMM</strong>.</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Przechowuje dane aktualnie używanych programów i systemu operacyjnego</li>
+              <li>Pozwala CPU szybko odczytywać i zapisywać dane robocze</li>
+              <li>Im więcej RAM — tym więcej programów można mieć otwartych jednocześnie</li>
+              <li>Buforuje dane ładowane z wolniejszego dysku</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">Pojemność</p>
+                <p class="param-value">GB</p>
+                <p class="param-desc">Ilość danych roboczych — 8 GB minimum, 16 GB standard</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Generacja</p>
+                <p class="param-value">DDR4 / DDR5</p>
+                <p class="param-desc">Typ modułu — musi być zgodny z płytą główną</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Częstotliwość</p>
+                <p class="param-value">MHz</p>
+                <p class="param-desc">Szybkość transferu, np. DDR4-3200 = 3200 MHz</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Opóźnienie</p>
+                <p class="param-value">CL (timings)</p>
+                <p class="param-desc">Czas reakcji — mniejsze CL = szybsza pamięć</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Kanały</p>
+                <p class="param-value">Dual / Single</p>
+                <p class="param-desc">Dual channel (2 moduły) = większa przepustowość</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Napięcie</p>
+                <p class="param-value">V</p>
+                <p class="param-desc">DDR4 typowo 1,35 V, DDR5 1,1 V</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Blue Screen of Death (BSOD)</strong> — nagłe niebieskie ekrany mogą wskazywać na wadliwy moduł RAM</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Brak wykrycia modułu</strong> — RAM nie osadzony do końca lub usadzony w złym slocie (problem z dual channel)</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Niezgodność generacji</strong> — DDR4 i DDR5 mają inną liczbę pinów i nie są zamienne</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Wolna praca systemu</strong> — zbyt mała ilość RAM, system używa pliku stronicowania na dysku</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">💨</span>
+              <p class="fact-text">RAM jest nawet <strong>100 000 razy szybszy</strong> niż tradycyjny dysk HDD i około <strong>10–50 razy szybszy</strong> niż dysk SSD NVMe. Dlatego system operacyjny ładuje wszystko do RAM zaraz po uruchomieniu — żeby mieć dane pod ręką.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="gpu.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Karta graficzna (GPU)</span></span>
+        </a>
+        <a href="motherboard.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">Płyta główna</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

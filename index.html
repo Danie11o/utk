@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komputer od środka – UTK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  
+
+  <nav class="nav" role="navigation" aria-label="Główna nawigacja">
+    <a href="index.html" class="nav-logo">
+      Komputer <span>od środka</span>
+    </a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true"></div>
+  <aside class="menu-drawer" id="menu-drawer" role="dialog" aria-label="Menu nawigacyjne">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+
+    <section class="home-hero container">
+      <div class="hero-badge">
+        <span>🎓</span> URZĄDZENIA TECHNIKI KOMPUTEROWEJ
+      </div>
+      <h1>
+        Komputer<br>
+        <span class="title-accent">od środka</span>
+      </h1>
+      <p class="subtitle">
+        Interaktywny przewodnik po urządzeniach techniki komputerowej.
+        Poznaj budowę komputera — podzespoły, parametry i zasady działania.
+      </p>
+      <p class="cta-text">
+        <span class="cta-arrow">↓</span>
+        Kliknij w podzespół, o którym chcesz dowiedzieć się więcej
+      </p>
+    </section>
+
+    <section class="map-section container">
+
+      <div class="map-container" id="map-container">
+        <img
+          src="computer.png"
+          alt="Wnętrze komputera stacjonarnego z widocznymi podzespołami"
+          id="map-image"
+          onerror="this.style.display='none'; document.getElementById('map-img-placeholder').style.display='flex';"
+        />
+
+        <div class="map-placeholder" id="map-img-placeholder" style="display:none;">
+          <span class="map-ph-icon">🖥️</span>
+          <span>Wstaw zdjęcie wnętrza komputera<br>jako <code>computer.png</code></span>
+        </div>
+
+       
+        <div class="map-hotspots" aria-label="Klikalne podzespoły na mapie komputera">
+
+      
+          <div class="hotspot" style="left: 38%; top: 20%;" data-component="cpu">
+            <a href="cpu.html" aria-label="Przejdź do sekcji: Procesor CPU">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Procesor (CPU)</div>
+          </div>
+
+          <div class="hotspot" style="left: 35%; top: 50%;" data-component="gpu">
+            <a href="gpu.html" aria-label="Przejdź do sekcji: Karta graficzna GPU">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Karta graficzna (GPU)</div>
+          </div>
+
+        
+          <div class="hotspot" style="left: 50%; top: 30%;" data-component="ram">
+            <a href="ram.html" aria-label="Przejdź do sekcji: Pamięć RAM">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Pamięć RAM</div>
+          </div>
+
+        
+          <div class="hotspot" style="left: 40%; top: 60%;" data-component="motherboard">
+            <a href="motherboard.html" aria-label="Przejdź do sekcji: Płyta główna">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Płyta główna</div>
+          </div>
+
+         
+          <div class="hotspot" style="left: 30%; top: 78%;" data-component="psu">
+            <a href="psu.html" aria-label="Przejdź do sekcji: Zasilacz PSU">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Zasilacz (PSU)</div>
+          </div>
+
+          
+          <div class="hotspot" style="left: 59%; top: 80%;" data-component="storage">
+            <a href="storage.html" aria-label="Przejdź do sekcji: Dyski">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Dysk (HDD/SSD)</div>
+          </div>
+
+          
+          <div class="hotspot" style="left: 42%; top: 20%;" data-component="cooling">
+            <a href="cooling.html" aria-label="Przejdź do sekcji: Chłodzenie">
+              <div class="hotspot-dot"></div>
+            </a>
+            <div class="hotspot-tooltip">Chłodzenie</div>
+          </div>
+
+        </div><!-- /map-hotspots -->
+      </div><!-- /map-container -->
+
+      <!-- Legenda pod mapą -->
+      <p class="map-legend-hint">
+        <span class="dot-hint" aria-hidden="true"></span>
+        Najedź na punkt, aby zobaczyć nazwę podzespołu — kliknij, aby przejść do opisu
+      </p>
+
+    </section>
+
+    <section class="container mt-md">
+      <p class="text-muted text-small mb-sm" style="text-transform:uppercase; letter-spacing:.1em; font-weight:600; font-size:.72rem;">
+        Wszystkie podzespoły
+      </p>
+      <nav class="components-grid" aria-label="Lista podzespołów">
+        <a href="cpu.html"         class="component-tile">
+          <span class="tile-icon">🔲</span>
+          <span class="tile-name">Procesor</span>
+          <span class="tile-en">CPU</span>
+        </a>
+        <a href="gpu.html"         class="component-tile">
+          <span class="tile-icon">🖥️</span>
+          <span class="tile-name">Karta graficzna</span>
+          <span class="tile-en">GPU</span>
+        </a>
+        <a href="ram.html"         class="component-tile">
+          <span class="tile-icon">📦</span>
+          <span class="tile-name">Pamięć RAM</span>
+          <span class="tile-en">RAM</span>
+        </a>
+        <a href="motherboard.html" class="component-tile">
+          <span class="tile-icon">🔌</span>
+          <span class="tile-name">Płyta główna</span>
+          <span class="tile-en">Motherboard</span>
+        </a>
+        <a href="psu.html"         class="component-tile">
+          <span class="tile-icon">⚡</span>
+          <span class="tile-name">Zasilacz</span>
+          <span class="tile-en">PSU</span>
+        </a>
+        <a href="storage.html"     class="component-tile">
+          <span class="tile-icon">💾</span>
+          <span class="tile-name">Dyski</span>
+          <span class="tile-en">HDD / SSD</span>
+        </a>
+        <a href="cooling.html"     class="component-tile">
+          <span class="tile-icon">❄️</span>
+          <span class="tile-name">Chłodzenie</span>
+          <span class="tile-en">Cooling</span>
+        </a>
+        <a href="bios.html"        class="component-tile">
+          <span class="tile-icon">⚙️</span>
+          <span class="tile-name">BIOS / UEFI</span>
+          <span class="tile-en">Firmware</span>
+        </a>
+        <a href="ports.html"       class="component-tile">
+          <span class="tile-icon">🔗</span>
+          <span class="tile-name">Porty i złącza</span>
+          <span class="tile-en">Ports</span>
+        </a>
+        <a href="diagnostic.html"  class="component-tile">
+          <span class="tile-icon">🔍</span>
+          <span class="tile-name">Diagnostyka</span>
+          <span class="tile-en">Diagnostics</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="footer container mt-lg">
+      <p>Daniel Prajsnar 2026</p>
+    </footer>
+
+  </main><!-- /page-wrapper -->
+
+  <script src="script.js"></script>
+
+  <style>
+    /* ── Style specyficzne tylko dla index.html ───────────── */
+
+    /* Legenda pod mapą */
+    .map-legend-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: .9rem;
+      font-size: .78rem;
+      color: var(--clr-text-dim);
+    }
+
+    .dot-hint {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--clr-blue);
+      box-shadow: 0 0 6px var(--clr-blue-glow);
+      flex-shrink: 0;
+    }
+
+    /* Mapa: aspect-ratio zachowany gdy brak obrazu */
+    .map-container {
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Gdy obraz się załaduje — usuń wymuszony aspect-ratio
+       (obraz sam narzuca proporcje) */
+    .map-container:has(img[style=""]) {
+      aspect-ratio: unset;
+    }
+
+    /* Hotspot — upewniamy się że link wypełnia cały obszar klikalny */
+    .hotspot a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Cursor pointer na całym hotspocie */
+    .hotspot,
+    .hotspot a,
+    .hotspot-dot {
+      cursor: pointer;
+    }
+
+    /* Zapobiegamy zaznaczaniu tekstu tooltipa */
+    .hotspot-tooltip {
+      user-select: none;
+    }
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chłodzenie – Komputer od środka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progress-bar" aria-hidden="true"></div>
+  
+
+    <nav class="nav">
+    <a href="index.html" class="nav-logo">Komputer <span>od środka</span></a>
+    <div class="nav-actions">
+      <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="menu-drawer" id="menu-drawer">
+    <p class="menu-drawer-title">Podzespoły</p>
+    <ul class="menu-nav-list">
+      <li><a href="index.html">🏠 Strona główna</a></li>
+      <li><a href="cpu.html">🔲 Procesor (CPU)</a></li>
+      <li><a href="gpu.html">🖥️ Karta graficzna (GPU)</a></li>
+      <li><a href="ram.html">📦 Pamięć RAM</a></li>
+      <li><a href="motherboard.html">🔌 Płyta główna</a></li>
+      <li><a href="psu.html">⚡ Zasilacz (PSU)</a></li>
+      <li><a href="storage.html">💾 Dyski (HDD/SSD)</a></li>
+      <li><a href="cooling.html">❄️ Chłodzenie</a></li>
+      <li><a href="bios.html">⚙️ BIOS / UEFI</a></li>
+      <li><a href="ports.html">🔗 Porty i złącza</a></li>
+      <li><a href="diagnostic.html">🔍 Diagnostyka</a></li>
+    </ul>
+  </aside>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb">
+      <a href="index.html">Strona główna</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Chłodzenie</span>
+    </div>
+    <div class="container">
+      <header class="page-hero">
+        <p class="hero-label">Podzespół</p>
+        <h1>Chłodzenie <span class="text-muted" style="font-weight:400">(Cooling)</span></h1>
+        <p class="hero-desc">System odprowadzania ciepła — chroni podzespoły przed przegrzaniem i utrzymuje stabilną pracę.</p>
+      </header>
+
+      <div class="component-image-wrap">
+        <img src="cooling.png" alt="Chłodzenie procesora — wentylator i radiator"
+          onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'><span class=\'img-ph-icon\'>❄️</span><span>Wstaw zdjęcie jako images/cooling.jpg</span></div>'" />
+        <p class="img-caption">Chłodzenie powietrzne CPU — widoczny radiator z miedzianymi rurkami cieplnymi i wentylator</p>
+      </div>
+
+      <div class="content-sections">
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">1</span><h2>Co to jest?</h2></div>
+          <div class="section-body">
+            <p>System chłodzenia to zespół komponentów odprowadzających ciepło generowane przez CPU, GPU i inne podzespoły. Bez chłodzenia procesor osiągnąłby temperaturę krytyczną w kilka sekund.</p>
+            <p class="mt-sm">Wyróżniamy dwa główne typy: <strong>chłodzenie powietrzne</strong> (radiator + wentylator) oraz <strong>chłodzenie cieczą</strong> (AIO lub custom loop z pompą, chłodnicą i blokiem wodnym).</p>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">2</span><h2>Do czego służy?</h2></div>
+          <div class="section-body">
+            <ul class="styled-list">
+              <li>Odprowadza ciepło z procesora przez <strong>pastę termoprzewodzącą</strong> i radiator</li>
+              <li>Wentylatory obudowy zapewniają przepływ chłodnego powietrza przez środek komputera</li>
+              <li>Zapobiega <strong>throttlingowi</strong> — zwolnieniu CPU pod wpływem ciepła</li>
+              <li>Zmniejsza hałas przez kontrolę obrotów wentylatorów (PWM)</li>
+              <li>Chłodzenie GPU — zintegrowane wentylatory na karcie graficznej</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">3</span><h2>Najważniejsze parametry</h2></div>
+          <div class="section-body">
+            <div class="params-grid">
+              <div class="param-item">
+                <p class="param-label">TDP rating</p>
+                <p class="param-value">Watty (W)</p>
+                <p class="param-desc">Maksymalne ciepło jakie cooler może odprowadzić — musi być ≥ TDP CPU</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Typ chłodzenia</p>
+                <p class="param-value">Air / AIO / Custom</p>
+                <p class="param-desc">Powietrzne, gotowe wodne (AIO) lub własna pętla</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Obroty wentylatora</p>
+                <p class="param-value">RPM</p>
+                <p class="param-desc">Zakres obrotów — wyższe = lepsze chłodzenie, ale głośniej</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Poziom hałasu</p>
+                <p class="param-value">dB(A)</p>
+                <p class="param-desc">Głośność przy obciążeniu — poniżej 35 dB(A) jest cicho</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Pasta termalna</p>
+                <p class="param-value">°C/W</p>
+                <p class="param-desc">Przewodność cieplna pasty między CPU a radiatorem</p>
+              </div>
+              <div class="param-item">
+                <p class="param-label">Wysokość radiatora</p>
+                <p class="param-value">mm</p>
+                <p class="param-desc">Musi zmieścić się w obudowie — sprawdź clearance RAM</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">4</span><h2>Typowe problemy</h2></div>
+          <div class="section-body">
+            <div class="problem-list">
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Wysokie temperatury CPU</strong> — wyschnięta pasta termalna lub zatkany radiator kurzem</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Głośna praca</strong> — łożysko wentylatora się zużywa lub poziom kurzu wymusza wysokie obroty</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Chłodnica AIO nie chłodzi</strong> — powietrze w pompie, poluzowane złącza lub za mała chłodnica do TDP procesora</span></div>
+              <div class="problem-item"><span class="problem-dot"></span><span><strong>Komputer wyłącza się pod obciążeniem</strong> — thermal shutdown — CPU lub GPU przekroczyły temperaturę krytyczną</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="content-section">
+          <div class="section-header"><span class="section-num">5</span><h2>Ciekawostka</h2></div>
+          <div class="section-body">
+            <div class="fun-fact-box">
+              <span class="fact-emoji">🌊</span>
+              <p class="fact-text">Niektóre superkomputery i serwery chłodzone są przez <strong>zanurzenie całej płyty w oleju mineralnym</strong> lub specjalnym dielektryku. Ciecz bezpośrednio otacza komponenty i odprowadza ciepło znacznie skuteczniej niż powietrze — bez ryzyka zwarcia, bo olej nie przewodzi prądu.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <nav class="page-nav">
+        <a href="storage.html" class="page-nav-btn prev">
+          <span class="nav-arrow">←</span>
+          <span><span class="nav-btn-label">Poprzedni</span><span class="nav-btn-title">Dyski (HDD/SSD)</span></span>
+        </a>
+        <a href="bios.html" class="page-nav-btn next">
+          <span><span class="nav-btn-label">Następny</span><span class="nav-btn-title">BIOS / UEFI</span></span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+    </div>
+    <footer class="footer container">      <p>Daniel Prajsnar 2026</p>
+</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
